@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:hava_durumu_app/models/city.dart';
+import 'package:hava_durumu_app/city_selection_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -9,6 +11,107 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container();
+    return MaterialApp(
+      title: 'Hava Durumu',
+      theme: ThemeData(
+        scaffoldBackgroundColor: Colors.transparent,
+        colorScheme: const ColorScheme.light(
+          primary: Color(0xFF6C63FF), // Mor-mavi ton
+          secondary: Color(0xFF8E7CFF), // Açık mor
+          background: Color(0xFF5B5F97), // Koyu mavi-mor
+        ),
+      ),
+      home: const MainScreen(),
+      debugShowCheckedModeBanner: false,
+    );
+  }
+}
+
+class MainScreen extends StatefulWidget {
+  const MainScreen({super.key});
+
+  @override
+  State<MainScreen> createState() => _MainScreenState();
+}
+
+class _MainScreenState extends State<MainScreen> {
+  City? selectedCity;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            Color(0xFF3B82F6), // Üst kısım: mavi
+            Color(0xFF6C63FF), // Orta: mor-mavi
+            Color(0xFF9C8CFC), // Alt: açık eflatun
+          ],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        ),
+      ),
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          title: const Text(
+            'Hava Durumu',
+            style: TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+              letterSpacing: 0.5,
+            ),
+          ),
+          centerTitle: true,
+        ),
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                selectedCity == null
+                    ? 'Henüz şehir seçilmedi'
+                    : 'Seçilen şehir: ${selectedCity!.name}',
+                style: const TextStyle(fontSize: 18, color: Colors.white),
+              ),
+              const SizedBox(height: 20),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF8E7CFF), // Açık mor buton
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 12,
+                  ),
+                  textStyle: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(16)),
+                  ),
+                ),
+                onPressed: () async {
+                  final result = await Navigator.push<City>(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const CitySelectionScreen(),
+                    ),
+                  );
+                  if (result != null) {
+                    setState(() {
+                      selectedCity = result;
+                    });
+                  }
+                },
+                child: const Text('Şehir Seç'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
