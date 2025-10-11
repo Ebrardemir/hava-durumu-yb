@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hava_durumu_app/models/city.dart';
-import 'package:hava_durumu_app/city_selection_screen.dart';
+import 'package:hava_durumu_app/pages/city_selection_screen.dart';
+import 'package:hava_durumu_app/pages/weather_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -16,9 +17,9 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         scaffoldBackgroundColor: Colors.transparent,
         colorScheme: const ColorScheme.light(
-          primary: Color(0xFF6C63FF), // Mor-mavi ton
-          secondary: Color(0xFF8E7CFF), // Açık mor
-          background: Color(0xFF5B5F97), // Koyu mavi-mor
+          primary: Color(0xFF6C63FF),
+          secondary: Color(0xFF8E7CFF),
+          background: Color(0xFF5B5F97),
         ),
       ),
       home: const MainScreen(),
@@ -42,11 +43,7 @@ class _MainScreenState extends State<MainScreen> {
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            Color(0xFF3B82F6), // Üst kısım: mavi
-            Color(0xFF6C63FF), // Orta: mor-mavi
-            Color(0xFF9C8CFC), // Alt: açık eflatun
-          ],
+          colors: [Color(0xFF3B82F6), Color(0xFF6C63FF), Color(0xFF9C8CFC)],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
@@ -79,7 +76,7 @@ class _MainScreenState extends State<MainScreen> {
               const SizedBox(height: 20),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF8E7CFF), // Açık mor buton
+                  backgroundColor: const Color(0xFF8E7CFF),
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 24,
@@ -104,6 +101,12 @@ class _MainScreenState extends State<MainScreen> {
                     setState(() {
                       selectedCity = result;
                     });
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => WeatherScreen(city: result),
+                      ),
+                    );
                   }
                 },
                 child: const Text('Şehir Seç'),
